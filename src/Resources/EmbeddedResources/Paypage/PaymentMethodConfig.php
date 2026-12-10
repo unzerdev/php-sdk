@@ -15,6 +15,7 @@ class PaymentMethodConfig extends AbstractUnzerResource
 
     protected ?bool $credentialOnFile = null; // card only.
     protected ?string $exemption = null; // card only.
+    protected ?bool $hideCvc = null; // card only.
 
     protected ?WeroEventDependentPayment $eventDependentPayment = null;
 
@@ -92,6 +93,17 @@ class PaymentMethodConfig extends AbstractUnzerResource
     public function setExemption(?string $exemption): PaymentMethodConfig
     {
         $this->exemption = $exemption;
+        return $this;
+    }
+
+    public function getHideCvc(): ?bool
+    {
+        return $this->hideCvc;
+    }
+
+    public function setHideCvc(?bool $hideCvc): PaymentMethodConfig
+    {
+        $this->hideCvc = $hideCvc;
         return $this;
     }
 }

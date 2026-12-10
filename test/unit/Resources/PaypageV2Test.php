@@ -54,4 +54,27 @@ class PaypageV2Test extends BasePaymentTest
         $this->assertEquals('Your payments have been successfully processed in sandbox mode.', $messages2->getCustomer());
         $this->assertEquals("Request successfully processed in 'Merchant in Connector Test Mode'", $messages2->getMerchant());
     }
+
+    /**
+     * @test
+     */
+    public function verifyPaymentMethodConfigHideCvcSerialization()
+    {
+        // given
+        $cardConfig = new \UnzerSDK\Resources\EmbeddedResources\Paypage\PaymentMethodConfig(true, 1);
+
+        // when hideCvc is set to true
+        $cardConfig->setHideCvc(true);
+        $exposed = $cardConfig->expose();
+
+        // then
+        $this->assertTrue($exposed['hideCvc']);
+
+        // when hideCvc is null (not set)
+        $cardConfigNull = new \UnzerSDK\Resources\EmbeddedResources\Paypage\PaymentMethodConfig(true, 1);
+        $exposedNull = $cardConfigNull->expose();
+
+        // then
+        $this->assertFalse(isset($exposedNull['hideCvc']));
+    }
 }
